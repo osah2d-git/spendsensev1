@@ -62,6 +62,8 @@ Safeguards in `core/ai.py`:
 - Every dollar figure and percentage in Claude's text is compared with the calculated numbers. An insight with a
   number that does not match is hidden, and the page says how many were hidden.
 - Text that mentions investing, credit, loans or tax is hidden.
+- Rankings (largest category, largest increase) are calculated in code and given to Claude. An insight that claims
+  the wrong category is biggest or fastest-growing is hidden.
 - If there is no API key or the call fails, the app still shows every category, total, chart and the saving
   estimate. It shows a notice with the reason (no key, key rejected, no credit, model not found, network) and a
   Retry button.
@@ -101,7 +103,7 @@ planted so that testers know the right answer:
 
 ## Test evidence
 
-**Automated:** `python -m pytest -q` runs 27 checks (27 passed on 24 Nov 2026):
+**Automated:** `python -m pytest -q` runs 28 checks (28 passed on 29 Nov 2026):
 combining two banks into 65 rows with no account numbers, $87.00 subscriptions, dining $437.00 to $612.00
 (+40.0%), fixing a category updates the total, card payments excluded, income conversion (2,000 bi-weekly =
 $4,333.33 a month), dining = 14.1% of income, both saving suggestions, the three bad files, odd amounts, the
@@ -121,7 +123,8 @@ BMO-style compact dates, Withdrawals/Deposits columns, Scotiabank "Type of Trans
 | 8 | PDF, missing Amount and empty file each give a plain message | Pass ([screenshot](docs/screenshots/error_messages.png)) | 21 Nov 2026 | Claude (automated browser) |
 | 9 | No API key: totals, chart and suggestion still show, with notices | Pass | 21 Nov 2026 | Claude (automated browser) |
 | 10 | Reload clears all data | Pass | 21 Nov 2026 | Claude (automated browser) |
-| 4, 5 | Insights quote only real numbers; suggestion wording from Claude | To test with an API key | | |
+| 4 | Insights quote only real numbers | Pass on numbers; found a wrong "biggest category" claim, fixed with calculated rankings | 29 Nov 2026 | Claude (live app) |
+| 5 | Suggestion names an action, estimate matches, disclaimer, no advice | Pass | 29 Nov 2026 | Claude (live app) |
 
 ## Known limitations
 

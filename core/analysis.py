@@ -148,6 +148,17 @@ def facts_for_ai(sm: Summary, sug: Suggestion | None) -> dict:
              "categories": cats, "number_of_subscriptions": len(sm.subscriptions)}
     if sm.savings_rate is not None:
         facts["savings_rate_%"] = sm.savings_rate
+    # Rankings are worked out here so the AI never has to compare categories itself.
+    ranked = sorted(cats, key=lambda c: cats[c]["latest_month_$"], reverse=True)
+    if ranked:
+        facts["rankings"] = {"categories_by_spending_latest_month": ranked,
+                             "largest_category": ranked[0]}
+        grew = [c for c in cats if (cats[c].get("change_$") or 0) > 0]
+        if grew:
+            facts["rankings"]["largest_dollar_increase"] = max(grew, key=lambda c: cats[c]["change_$"])
+            pct = [c for c in grew if cats[c].get("change_%") is not None]
+            if pct:
+                facts["rankings"]["largest_percent_increase"] = max(pct, key=lambda c: cats[c]["change_%"])
     if sug:
         facts["saving_suggestion"] = {"category": sug.category, "monthly_$": sug.monthly,
                                       "yearly_$": sug.yearly, "plain_action": sug.action}

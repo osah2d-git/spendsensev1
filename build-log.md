@@ -47,3 +47,12 @@ Prompts and agent interactions here feed the article.
 - Tests: 27 automated checks pass; rules place 166/167 sample merchants (scripts/rule_coverage.py); the AI path was
   checked against a simulated Claude API
 - Next step: try real files again with the API key and note the share placed by rules vs Claude
+
+### 29 Nov 2026 | AI tests on the live app, and a ranking fix
+- Who: David, with Claude (claude.ai)
+- Tests 4 and 5 run on the live app with Priya's sample data. Test 5 passed. Test 4 passed on numbers (every figure
+  matched), but one insight called Dining Out "your biggest category" when Housing ($1,650.00) was larger
+- Cause: the number check verifies figures, not claims; Claude compared the categories itself and got it wrong
+- Fix: rankings (largest category, largest dollar and percent increase) are now calculated in code and sent to Claude,
+  the prompt tells Claude to use them, and a new check hides any insight whose ranking claim names the wrong category
+- Tests: 28 automated checks pass, including the exact wrong sentence from the live app

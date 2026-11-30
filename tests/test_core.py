@@ -277,3 +277,28 @@ def test_ai_categories_are_batched_and_validated(monkeypatch):
     assert len(calls) == 3                       # 60 + 60 + 10
     assert set(out.values()) == {"Dining Out"}   # invalid categories are dropped
     assert len(out) == 65
+
+
+def test_rankings_are_calculated_and_wrong_ranking_claims_are_hidden(priya, monkeypatch):
+    priya.loc[priya["Description"] == "SQ *MOUNTAIN BREW", "Category"] = "Dining Out"
+    sm = summarize(priya)
+    facts = facts_for_ai(sm, saving_suggestion(sm))
+    r = facts["rankings"]
+    assert r["largest_category"] == "Housing"
+    assert r["largest_dollar_increase"] == "Dining Out"
+    assert r["largest_percent_increase"] == "Transport"
+    # the exact wrong claim seen on the live app on 29 Nov 2026
+    bad = "Dining Out was your biggest category this month at $618.75, up from $437.00 last month, a jump of 41.6%."
+    good = "Housing was your biggest category at $1,650.00."
+    grew = "Dining Out rose to $618.75 from $437.00, the biggest increase in dollars."
+    assert not ai.claims_ok(bad, facts)
+    assert ai.claims_ok(good, facts)
+    assert ai.claims_ok(grew, facts)
+    assert ai.claims_ok("Groceries came down slightly to $280.49.", facts)
+    assert ai.claims_ok("Dining Out grew 41.6%, and most of it was weekday lunches.", facts)
+    assert not ai.claims_ok("You spent the most on Dining Out.", facts)
+    assert not ai.claims_ok("Transport was your top expense this month.", facts)
+    fake = {"insights": [bad, good, grew], "suggestion": ""}
+    monkeypatch.setattr(ai, "_ask_tool", lambda *a, **k: fake)
+    out = ai.write_insights(facts, allowed_numbers(facts))
+    assert out["insights"] == [good, grew] and out["dropped"] == 1

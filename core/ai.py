@@ -174,6 +174,8 @@ INSIGHT_SYSTEM = (
     "You write short, friendly spending insights for a young professional in Canada. "
     "You receive monthly spending facts as JSON. Rules:\n"
     "- Write 3 or 4 insights, each one or two sentences, in plain language.\n"
+    "- Never compare categories yourself. For any claim about the biggest, largest, top or fastest-growing category, "
+    "use the 'rankings' facts exactly as given.\n"
     "- Quote only numbers that appear in the facts. Never calculate new numbers. "
     "Write dollars like $612.00 and percentages like 40.1%.\n"
     "- Be non-judgmental: describe, do not scold. Say 'grew' or 'was your biggest category', not 'wasted'.\n"
@@ -202,8 +204,43 @@ def numbers_ok(text: str, allowed: set[float]) -> bool:
     return True
 
 
-def safe(text: str, allowed: set[float]) -> bool:
-    return bool(text) and numbers_ok(text, allowed) and not BANNED.search(text)
+# Ranking words, and which fact in "rankings" each one must agree with.
+RANK_CLAIMS = [
+    (re.compile(r"\b(biggest|largest|highest|top)\s+(\w+\s+)?(category|expense|spending|cost)\b|\bspent the most\b",
+                re.I),
+     "largest_category"),
+    (re.compile(r"\b(fastest[- ]growing|grew the most|biggest (increase|jump|rise)|largest (increase|jump|rise))\b", re.I),
+     ("largest_percent_increase", "largest_dollar_increase")),
+]
+
+
+def claims_ok(text: str, facts: dict | None) -> bool:
+    """True unless the text makes a ranking claim that names the wrong category.
+
+    The rule: if a sentence uses a ranking word, the category the facts say holds that
+    rank must be named in that sentence. A sentence naming only other categories fails.
+    """
+    if not facts or "rankings" not in facts:
+        return True
+    ranks = facts["rankings"]
+    cats = list(facts.get("categories", {}))
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        named = [c for c in cats if c.lower() in sentence.lower()]
+        if not named:
+            continue
+        for rx, key in RANK_CLAIMS:
+            if not rx.search(sentence):
+                continue
+            keys = key if isinstance(key, tuple) else (key,)
+            right = {ranks[k] for k in keys if k in ranks}
+            if right and not (right & set(named)):
+                return False
+    return True
+
+
+def safe(text: str, allowed: set[float], facts: dict | None = None) -> bool:
+    return (bool(text) and numbers_ok(text, allowed) and claims_ok(text, facts)
+            and not BANNED.search(text))
 
 
 INSIGHT_TOOL = {
@@ -231,7 +268,7 @@ def write_insights(facts: dict, allowed: set[float]) -> dict | None:
         last_error = last_error or "Claude replied, but not in the expected format."
         return None
     raw = [str(x) for x in data["insights"]][:4]
-    kept = [t for t in raw if safe(t, allowed)]
+    kept = [t for t in raw if safe(t, allowed, facts)]
     sugg = data.get("suggestion")
-    sugg = str(sugg) if sugg and safe(str(sugg), allowed) else None
+    sugg = str(sugg) if sugg and safe(str(sugg), allowed, facts) else None
     return {"insights": kept, "suggestion": sugg, "dropped": len(raw) - len(kept)}
