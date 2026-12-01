@@ -60,3 +60,10 @@ Prompts and agent interactions here feed the article.
 ### 1 Dec 2026 | Ranking fix confirmed
 - Test 4 re-run on the live app with Priya's sample data: Housing named the biggest category ($1,650.00), Dining Out
   the largest dollar increase ($181.75) and Transport the largest percentage increase (52.6%); every figure matched
+
+### 1 Dec 2026 | Logo and brand colour
+- Added the team's logo mark (S with an upward arrow) to the app header, sidebar and browser tab, with the tagline
+  "Your money, smarter"; logo files in `assets/`
+- Set the app's accent colour to the logo green (#2E8B3E) in `.streamlit/config.toml`; chart bars and the
+  suggestion card use the same green
+- Tests: 28 automated checks pass; app checked in a browser with the logo showing

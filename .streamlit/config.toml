@@ -1,0 +1,3 @@
+# Brand colours from the SpendSense logo. Applies locally and on Streamlit Community Cloud.
+[theme]
+primaryColor = "#2E8B3E"

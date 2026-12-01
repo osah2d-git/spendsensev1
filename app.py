@@ -20,7 +20,10 @@ from core.categorize import (ALL_CHOICES, EXCLUDED, INCOMING, MISC, TRANSFERS, a
 from core.loader import combine
 
 load_dotenv()
-st.set_page_config(page_title="SpendSense", page_icon="💡", layout="wide")
+ASSETS = Path(__file__).parent / "assets"
+LOGO = ASSETS / "logo_mark.png"
+st.set_page_config(page_title="SpendSense", page_icon=str(LOGO), layout="wide")
+st.logo(str(LOGO), size="large")
 
 SAMPLES = {
     "Priya (dining grew this month)": ["priya_northern_chequing.csv", "priya_prairie_visa.csv"],
@@ -33,7 +36,7 @@ DISCLAIMER = ("SpendSense is a course prototype that gives educational spending 
 st.markdown("""
 <style>
 .card {border:1px solid rgba(128,128,128,.35); border-radius:8px; padding:14px 16px; margin-bottom:10px;}
-.card.suggest {border:2px solid #1c7c54; background:rgba(28,124,84,.07);}
+.card.suggest {border:2px solid #2E8B3E; background:rgba(46,139,62,.07);}
 .tag {font-size:12px; opacity:.75;}
 </style>""", unsafe_allow_html=True)
 
@@ -86,7 +89,11 @@ with st.sidebar:
     st.caption(DISCLAIMER)
 
 # ---------- header and upload ----------
-st.title("SpendSense")
+logo_col, title_col = st.columns([1, 14], vertical_alignment="center")
+logo_col.image(str(LOGO), width=72)
+with title_col:
+    st.title("SpendSense")
+    st.caption("Your money, smarter")
 st.write("Upload one CSV file per bank. See where your money went across all of them, "
          "and get one realistic saving idea.")
 
@@ -200,7 +207,7 @@ else:
 latest = sm.totals[sm.latest].reset_index()
 latest.columns = ["Category", "Spent"]
 latest = latest[latest["Spent"] > 0]
-chart = (alt.Chart(latest).mark_bar(color="#1c7c54")
+chart = (alt.Chart(latest).mark_bar(color="#2E8B3E")
          .encode(x=alt.X("Spent:Q", title="Dollars", axis=alt.Axis(format="$,.0f")),
                  y=alt.Y("Category:N", sort="-x", title=None),
                  tooltip=["Category", alt.Tooltip("Spent:Q", format="$,.2f")])

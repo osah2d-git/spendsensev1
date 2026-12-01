@@ -1,4 +1,8 @@
+<img src="assets/logo_mark.png" alt="SpendSense logo" width="96">
+
 # SpendSense
+
+*Your money, smarter.*
 
 **See where your money went across all your banks, and get one realistic saving idea.**
 
@@ -157,6 +161,12 @@ BMO-style compact dates, Withdrawals/Deposits columns, Scotiabank "Type of Trans
 | Justin Liu | [to be completed] |
 | Tara O'Desse | [to be completed] |
 | David Osah | [to be completed] |
+
+## Brand
+
+The logo (an S with an upward arrow) is in `assets/`: `logo_mark.png` (green, used in the app header, sidebar and
+browser tab) and `logo_mark_white.png` (for dark backgrounds). The app's accent colour, `#2E8B3E`, matches the logo
+and is set in `.streamlit/config.toml`. Logo: SpendSense team concept.
 
 ## Open-source components
 
