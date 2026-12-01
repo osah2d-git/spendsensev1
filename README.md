@@ -16,7 +16,9 @@ Team: Alizeh Chaudhry, Angela Joseph, Justin Liu, Tara O'Desse, David Osah.
 > Course prototype. SpendSense gives educational spending insights, not financial advice. It never gives
 > investment, credit or tax advice. All data in this repository is made up.
 
-![Results for the sample persona Priya](docs/screenshots/results_priya.png)
+![Results for the sample persona Priya: totals, chart, insights and one saving idea](docs/screenshots/results_priya.png)
+
+*Screenshots use made-up sample data (1 Dec 2026).*
 
 ## Main features
 
@@ -34,6 +36,9 @@ Team: Alizeh Chaudhry, Angela Joseph, Justin Liu, Tara O'Desse, David Osah.
   *Unplaced*. The page shows what share was placed by rules, by Claude and not at all. Change any category in one
   click and every total updates. Categories: Housing, Groceries, Dining Out, Transport, Subscriptions, Shopping,
   Bills & Utilities, Health & Personal, Entertainment, Travel, Miscellaneous.
+
+  ![The review toggle shows only items to check: here one coffee shop, tagged AI-suggested](docs/screenshots/review_categories.png)
+
 - **Where your money went.** Totals by category, a bar chart, and the change from last month. Enter your
   take-home pay (optional) to see each category as a share of income and your savings rate.
 - **3-4 plain-language insights** written by Claude from the calculated totals.
@@ -122,7 +127,7 @@ BMO-style compact dates, Withdrawals/Deposits columns, Scotiabank "Type of Trans
 | 1 | Two Priya files combine to 65 rows, no account numbers | Pass (screenshot above) | 21 Nov 2026 | Claude (automated browser) |
 | 2 | Subscriptions for March show $87.00 | Pass (screenshot above) | 21 Nov 2026 | Claude (automated browser) |
 | 3 | Change `SQ *MOUNTAIN BREW` (Unplaced, or AI-suggested with a key) to Dining Out: Dining Out becomes $618.75 | Pass ([screenshot](docs/screenshots/after_category_fix.png)) | 21 Nov 2026 | Claude (automated browser) |
-| 6 | Income $2,000 bi-weekly: $4,333.33/month, Dining Out 14.1% | Pass (screenshot above) | 21 Nov 2026 | Claude (automated browser) |
+| 6 | Income $2,000 bi-weekly: $4,333.33/month, Dining Out 14.1% (14.3% once Claude places the coffee shop in Dining Out, as in the screenshot) | Pass (screenshot above) | 21 Nov 2026 | Claude (automated browser) |
 | 7 | $1,250 card payment excluded; incoming transactions ignored, with notes | Pass (screenshot above) | 21 Nov 2026 | Claude (automated browser) |
 | 8 | PDF, missing Amount and empty file each give a plain message | Pass ([screenshot](docs/screenshots/error_messages.png)) | 21 Nov 2026 | Claude (automated browser) |
 | 9 | No API key: totals, chart and suggestion still show, with notices | Pass | 21 Nov 2026 | Claude (automated browser) |
@@ -148,6 +153,7 @@ BMO-style compact dates, Withdrawals/Deposits columns, Scotiabank "Type of Trans
 
 - **In the product:** Claude (Anthropic API, default model `claude-haiku-5-5`, set with `CLAUDE_MODEL`) suggests
   categories for unplaced merchant names and writes the insight and suggestion wording from calculated totals.
+- **Logo:** concepts generated with Google Gemini; the team chose the final mark.
 - **In development:** the first working version of the code, the sample-data generator, the tests and this README
   were drafted with Claude (claude.ai, Claude Opus 5.5) from our project proposal and build-kit spec, then
   reviewed, tested and edited by the team. Prompts and agent interactions are recorded in `build-log.md`.
@@ -166,7 +172,8 @@ BMO-style compact dates, Withdrawals/Deposits columns, Scotiabank "Type of Trans
 
 The logo (an S with an upward arrow) is in `assets/`: `logo_mark.png` (green, used in the app header, sidebar and
 browser tab) and `logo_mark_white.png` (for dark backgrounds). The app's accent colour, `#2E8B3E`, matches the logo
-and is set in `.streamlit/config.toml`. Logo: SpendSense team concept.
+and is set in `.streamlit/config.toml`. The logo concepts were generated with Google Gemini; the team chose the
+S-with-arrow mark, and Claude cut it out (transparent background) and made the white version.
 
 ## Open-source components
 

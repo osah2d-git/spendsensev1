@@ -67,3 +67,11 @@ Prompts and agent interactions here feed the article.
 - Set the app's accent colour to the logo green (#2E8B3E) in `.streamlit/config.toml`; chart bars and the
   suggestion card use the same green
 - Tests: 28 automated checks pass; app checked in a browser with the logo showing
+
+### 1 Dec 2026 | README screenshots and logo credit
+- New screenshots with the logo: the results page for Priya, the category review table (one AI-suggested item) and
+  the error messages for three bad files
+- The live app's browser pane only captures about 800 pixels wide, so the screenshots were taken from a local copy of
+  the same code at full resolution. Claude's insights and suggestion text in them are its actual output from the live
+  app on 1 Dec 2026 (Priya's sample data, $2,000 bi-weekly pay), replayed in the local copy
+- README: logo credit added (concepts generated with Google Gemini) to the Brand section and the AI-use disclosure
