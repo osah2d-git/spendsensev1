@@ -56,3 +56,7 @@ Prompts and agent interactions here feed the article.
 - Fix: rankings (largest category, largest dollar and percent increase) are now calculated in code and sent to Claude,
   the prompt tells Claude to use them, and a new check hides any insight whose ranking claim names the wrong category
 - Tests: 28 automated checks pass, including the exact wrong sentence from the live app
+
+### 1 Dec 2026 | Ranking fix confirmed
+- Test 4 re-run on the live app with Priya's sample data: Housing named the biggest category ($1,650.00), Dining Out
+  the largest dollar increase ($181.75) and Transport the largest percentage increase (52.6%); every figure matched

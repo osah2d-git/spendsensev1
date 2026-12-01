@@ -123,7 +123,7 @@ BMO-style compact dates, Withdrawals/Deposits columns, Scotiabank "Type of Trans
 | 8 | PDF, missing Amount and empty file each give a plain message | Pass ([screenshot](docs/screenshots/error_messages.png)) | 21 Nov 2026 | Claude (automated browser) |
 | 9 | No API key: totals, chart and suggestion still show, with notices | Pass | 21 Nov 2026 | Claude (automated browser) |
 | 10 | Reload clears all data | Pass | 21 Nov 2026 | Claude (automated browser) |
-| 4 | Insights quote only real numbers | Pass on numbers; found a wrong "biggest category" claim, fixed with calculated rankings | 29 Nov 2026 | Claude (live app) |
+| 4 | Insights quote only real numbers and correct rankings | Pass (re-run after a fix: on 29 Nov one insight wrongly called Dining Out the biggest category; rankings are now calculated in code) | 1 Dec 2026 | Claude (live app) |
 | 5 | Suggestion names an action, estimate matches, disclaimer, no advice | Pass | 29 Nov 2026 | Claude (live app) |
 
 ## Known limitations
