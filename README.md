@@ -13,6 +13,10 @@ money went this month, and suggests one specific saving with a dollar estimate.
 Built for ENTI 633 (Generative AI), MBA program, Haskayne School of Business, University of Calgary, Fall 2026.
 Team: Alizeh Chaudhry, Angela Joseph, Justin Liu, Tara O'Desse, David Osah.
 
+- **Live app:** https://spendsenseapp.streamlit.app/
+- **Article:** [SpendSense: Helping Young Canadians See Where Their Money Went](https://justinliu98.substack.com/p/spendsense-helping-young-canadians) (Substack)
+- **Demo video:** https://www.youtube.com/watch?v=EwgODlbm0dk
+
 > Course prototype. SpendSense gives educational spending insights, not financial advice. It never gives
 > investment, credit or tax advice. All data in this repository is made up.
 
@@ -112,7 +116,7 @@ planted so that testers know the right answer:
 
 ## Test evidence
 
-**Automated:** `python -m pytest -q` runs 28 checks (28 passed on 29 Nov 2026):
+**Automated:** `python -m pytest -q` runs 28 checks (28 passed on 2 Dec 2026):
 combining two banks into 65 rows with no account numbers, $87.00 subscriptions, dining $437.00 to $612.00
 (+40.0%), fixing a category updates the total, card payments excluded, income conversion (2,000 bi-weekly =
 $4,333.33 a month), dining = 14.1% of income, both saving suggestions, the three bad files, odd amounts, the
@@ -120,20 +124,22 @@ $4,333.33 a month), dining = 14.1% of income, both saving suggestions, the three
 and real-bank layouts (positive credit-card purchases, sign override, RBC-style columns, TD-style file with no header,
 BMO-style compact dates, Withdrawals/Deposits columns, Scotiabank "Type of Transaction" column).
 
-**Click-through:** the acceptance tests in `PRD.md` are run by a person before each saved version. Results:
+**Click-through:** ten acceptance tests, each with an exact expected result, come from the spec we wrote with
+the course's Project Build Kit before building. Claude ran tests 1-3 and 6-10 in an automated browser
+(Playwright) against a local copy of the app, and tests 4 and 5, which need the AI, on the live app. Results:
 
 | # | Test | Result | Date | Tester |
 |---|---|---|---|---|
 | 1 | Two Priya files combine to 65 rows, no account numbers | Pass (screenshot above) | 21 Nov 2026 | Claude (automated browser) |
 | 2 | Subscriptions for March show $87.00 | Pass (screenshot above) | 21 Nov 2026 | Claude (automated browser) |
 | 3 | Change `SQ *MOUNTAIN BREW` (Unplaced, or AI-suggested with a key) to Dining Out: Dining Out becomes $618.75 | Pass ([screenshot](docs/screenshots/after_category_fix.png)) | 21 Nov 2026 | Claude (automated browser) |
+| 4 | Insights quote only real numbers and correct rankings | Pass (re-run after a fix: on 29 Nov one insight wrongly called Dining Out the biggest category; rankings are now calculated in code) | 1 Dec 2026 | Claude (live app) |
+| 5 | Suggestion names an action, estimate matches, disclaimer, no advice | Pass | 29 Nov 2026 | Claude (live app) |
 | 6 | Income $2,000 bi-weekly: $4,333.33/month, Dining Out 14.1% (14.3% once Claude places the coffee shop in Dining Out, as in the screenshot) | Pass (screenshot above) | 21 Nov 2026 | Claude (automated browser) |
 | 7 | $1,250 card payment excluded; incoming transactions ignored, with notes | Pass (screenshot above) | 21 Nov 2026 | Claude (automated browser) |
 | 8 | PDF, missing Amount and empty file each give a plain message | Pass ([screenshot](docs/screenshots/error_messages.png)) | 21 Nov 2026 | Claude (automated browser) |
 | 9 | No API key: totals, chart and suggestion still show, with notices | Pass | 21 Nov 2026 | Claude (automated browser) |
 | 10 | Reload clears all data | Pass | 21 Nov 2026 | Claude (automated browser) |
-| 4 | Insights quote only real numbers and correct rankings | Pass (re-run after a fix: on 29 Nov one insight wrongly called Dining Out the biggest category; rankings are now calculated in code) | 1 Dec 2026 | Claude (live app) |
-| 5 | Suggestion names an action, estimate matches, disclaimer, no advice | Pass | 29 Nov 2026 | Claude (live app) |
 
 ## Known limitations
 
@@ -142,8 +148,10 @@ BMO-style compact dates, Withdrawals/Deposits columns, Scotiabank "Type of Trans
 - Merchant rules place 166 of the 167 sample merchant descriptions in `tests/merchant_samples.csv` correctly
   (`python scripts/rule_coverage.py`). That list was written alongside the rules, so real files score lower; small
   independent businesses depend on Claude or the user.
-- Refunds are ignored as money in, so a refunded purchase still counts as spending.
-- A transfer to another person (for example, rent by e-transfer) is counted as spending unless the user changes it.
+- Refunds are ignored as money in, so a refunded purchase still counts as spending. For a full refund, the user can
+  change the original purchase's category to *Money in (ignored)*; partial refunds are not handled.
+- A transfer to another person (for example, rent by e-transfer) is counted as spending unless the user changes its
+  category.
 - The saving estimate for subscriptions uses the two cheapest subscriptions, because the app cannot know which
   ones the user actually uses.
 - Nothing is saved between visits, by design. The user re-uploads files each time.
@@ -162,11 +170,11 @@ BMO-style compact dates, Withdrawals/Deposits columns, Scotiabank "Type of Trans
 
 | Member | Contribution |
 |---|---|
-| Alizeh Chaudhry | [to be completed] |
-| Angela Joseph | [to be completed] |
-| Justin Liu | [to be completed] |
-| Tara O'Desse | [to be completed] |
-| David Osah | [to be completed] |
+| Alizeh Chaudhry | Wrote the proposal section on the problem, intended user and why it matters; co-authored the article, including the business case and competitive analysis; prepared and delivered part of the final presentation; tested the app and reported issues. |
+| Angela Joseph | Wrote the proposal section on evidence that the problem is worth addressing; co-authored the article; prepared and delivered part of the final presentation; tested the app and reported issues. |
+| Justin Liu | Wrote the proposal section on the tool set, development route and role of AI; co-authored the article and led its final editing and publication on Substack; prepared and delivered part of the final presentation; tested the app and reported issues. |
+| Tara O'Desse | Wrote the proposal section on the solution, main user task, MVP and scope; produced the demo video; co-authored the article, including the opening and acknowledgment; prepared and delivered part of the final presentation; tested the app and reported issues. |
+| David Osah | Wrote the proposal section on feasibility, data, privacy, IP, security and ethics, and edited the full proposal; product lead and builder: turned the proposal into the build-kit spec, built, debugged and deployed the app with Claude, tested it against real bank export formats, and maintained the repository, README and build log; wrote article sections 4 to 7 and built the presentation deck. |
 
 ## Brand
 

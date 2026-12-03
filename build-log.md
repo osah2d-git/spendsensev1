@@ -75,3 +75,15 @@ Prompts and agent interactions here feed the article.
   the same code at full resolution. Claude's insights and suggestion text in them are its actual output from the live
   app on 1 Dec 2026 (Priya's sample data, $2,000 bi-weekly pay), replayed in the local copy
 - README: logo credit added (concepts generated with Google Gemini) to the Brand section and the AI-use disclosure
+
+### 2 Dec 2026 | README: removed PRD.md references
+- PRD.md was the spec file the build kit suggested committing. The spec stayed in the build kit, so the file was
+  never added, but the README and a test-file comment still pointed to it
+- README now says where the ten acceptance tests came from and who ran them (Claude, in an automated browser for
+  tests 1-3 and 6-10, and on the live app for tests 4 and 5), lists them in order, and notes the full-refund
+  workaround under known limitations
+- Tests: 28 automated checks re-run and passing on 2 Dec 2026
+
+### 3 Dec 2026 | Article and video links
+- README now links the live app, the published Substack article and the demo video
+- README: team contributions table filled in from each member's role, including their proposal sections

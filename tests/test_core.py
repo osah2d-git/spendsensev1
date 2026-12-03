@@ -1,8 +1,8 @@
 """Automated checks for the planted answers in the made-up sample files.
 
 Run:  python -m pytest -q
-These cover the parts calculated in code. The click-through tests in PRD.md
-cover the screen and the AI.
+These cover the parts calculated in code. The click-through acceptance tests listed in
+README.md (Test evidence) cover the screen and the AI.
 """
 from pathlib import Path
 
